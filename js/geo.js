@@ -73,3 +73,19 @@ export function bestWindowAvgKts(pts, windowSec) {
   }
   return best > 0 ? Math.round(best*10)/10 : null;
 }
+
+export function coordEpicenter(pts) {
+  let xSum=0, ySum=0;
+  for (let i=0; i<pts.length; i++) {
+    xSum += pts[i].lat;
+    ySum += pts[i].lon;
+  }
+  if (pts.length > 0) {
+    let epicenter = [xSum/pts.length, ySum/pts.length];
+  }
+  else {
+    let epicenter = [0, 0];
+    // TODO build a better fallback for sessions with no point.
+  }
+  return epicenter;
+}

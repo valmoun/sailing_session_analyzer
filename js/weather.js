@@ -1,7 +1,9 @@
-const openMeteoURL = 
+import coordEpicenter from './geo.js';
 
 // Getting session reference point as gps coordinates for the weather fetch
 // Fetches the gps epicenter from geo.js
+
+
 
 // Getting the session date and time (at the middle of the session)
 
