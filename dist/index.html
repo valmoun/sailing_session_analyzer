@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Session Analyzer</title>
+  <meta name="description" content="Analyse kitesurfing, kitefoiling, windsurfing and yacht GPX tracks in your browser. Nothing is uploaded." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e1b27%22/><path d=%22M6 22 L16 8 L26 22 Z%22 fill=%22none%22 stroke=%22%23e2b55a%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22/></svg>" />
+  <script type="module" crossorigin src="./assets/index-bZ8VFt8N.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B92e_T7z.css">
+</head>
+<body data-view="map">
+  <div id="app">
+    <aside id="sidebar" aria-label="Setup">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 23 L16 7 L27 23 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 27 q6.5 -4 13 0 t13 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
+        <div>
+          <h1>Session Analyzer</h1>
+          <p>Runs on this device. Nothing is uploaded.</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>Sessions</h2>
+        <label id="dropzone" class="drop" tabindex="0">
+          <input id="file-input" type="file" accept=".gpx,.xml,application/gpx+xml" multiple hidden />
+          <strong>Add GPX files</strong>
+          <span>Drop them anywhere, or click to browse. Up to 6.</span>
+        </label>
+        <ul id="session-list" class="sessions"></ul>
+        <p id="load-error" class="err" role="alert" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2>Sport</h2>
+        <div id="sport-tabs" class="seg seg-2" role="radiogroup" aria-label="Sport"></div>
+      </section>
+
+      <section class="card">
+        <h2>Wind</h2>
+        <div id="dial" class="dial"></div>
+        <div class="wind-fields">
+          <label>From (°)<input id="wind-dir" type="number" min="0" max="360" step="1" inputmode="numeric" /></label>
+          <label>Speed (kt)<input id="wind-speed" type="number" min="0" max="100" step="1" inputmode="numeric" /></label>
+        </div>
+        <div class="btn-row">
+          <button id="wind-estimate" class="btn" type="button">Estimate from track</button>
+          <button id="wind-flip" class="btn" type="button" title="Turn the wind around by 180°">Flip</button>
+          <button id="wind-weather" class="btn" type="button" title="Sends a rounded position and the date to Open-Meteo">Look up weather</button>
+        </div>
+        <p id="wind-status" class="status"></p>
+        <details class="adv">
+          <summary>Point of sail angles</summary>
+          <div class="wind-fields">
+            <label>Upwind below (°)<input id="up-max" type="number" min="20" max="90" step="1" inputmode="numeric" /></label>
+            <label>Downwind above (°)<input id="dwn-min" type="number" min="90" max="175" step="1" inputmode="numeric" /></label>
+          </div>
+          <button id="angles-reset" class="btn ghost" type="button">Use sport defaults</button>
+        </details>
+      </section>
+
+      <footer class="foot">© Valentin Mounier · <a href="https://github.com/valmoun" target="_blank" rel="noopener">GitHub</a></footer>
+    </aside>
+
+    <main id="stage" aria-label="Map">
+      <div id="map"></div>
+      <div id="map-tools" class="tools">
+        <div class="seg" id="basemap-seg" role="radiogroup" aria-label="Base map"></div>
+        <label class="chk"><input id="seamarks" type="checkbox" /><span>Sea marks</span></label>
+        <div class="seg" id="color-seg" role="radiogroup" aria-label="Colour the track by"></div>
+        <button id="fit" class="btn icon" type="button" title="Fit all tracks" aria-label="Fit all tracks"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div id="legend" class="legend" hidden></div>
+      <div id="empty" class="empty">
+        <h2>Drop a GPX track to begin</h2>
+        <p>Export an activity from Garmin, Strava, Suunto or a phone app as GPX. Speed, angles, maneuvers and polars appear in a few moments.</p>
+        <button id="empty-add" class="btn primary" type="button">Choose GPX files</button>
+      </div>
+      <section id="dock" class="dock" hidden>
+        <button id="dock-toggle" class="dock-toggle" type="button" aria-expanded="true">Timeline</button>
+        <canvas id="timeline" aria-label="Speed and wind angle over time"></canvas>
+      </section>
+    </main>
+
+    <aside id="results" aria-label="Results" hidden>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="results-body" class="results-body"></div>
+    </aside>
+  </div>
+
+  <nav id="tabbar" class="tabbar" aria-label="Sections">
+    <button data-view="setup" type="button">Setup</button>
+    <button data-view="map" type="button">Map</button>
+    <button data-view="results" type="button">Results</button>
+  </nav>
+  <div id="dropveil" class="veil" hidden>Drop GPX files to analyse them</div>
+
+</body>
+</html>
