@@ -1,3 +1,4 @@
 .example-data/
 deploy-to-prod-branch.sh
 .old/
+session-analyzer-standalone.html
