@@ -1,3 +1,5 @@
 .example-data/
 .old/
 session-analyzer-standalone.html
+node_modules/
+dist/
